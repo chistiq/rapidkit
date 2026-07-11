@@ -11,7 +11,7 @@ Use this checklist to align all repositories with the central platform hub.
 Badge snippet:
 
 ```md
-[![Part of RapidKit Platform](https://img.shields.io/badge/Part%20of-RapidKit%20Workspace%20Platform-0f172a?logo=github)](https://github.com/getrapidkit/rapidkit)
+[![Part of RapidKit Platform](https://img.shields.io/badge/Part%20of-RapidKit%20Workspace%20Platform-0f172a?logo=github)](https://github.com/rapidkitlabs/rapidkit)
 ```
 
 ## 2) Cross-Repo Navigation

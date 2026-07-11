@@ -1,83 +1,87 @@
-# RapidKit
+<div align="center">
 
-> **The workspace engineering platform for production-grade backend projects.**  
-> Scaffold, operate, and evolve your stack — from first commit to enterprise scale.
+# RapidKit Labs
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Website](https://img.shields.io/badge/website-getrapidkit.com-0f172a?logo=google-chrome&logoColor=white)](https://www.getrapidkit.com)
-[![Organization](https://img.shields.io/badge/GitHub-getrapidkit-1f6feb?logo=github)](https://github.com/getrapidkit)
+### Open-source infrastructure for building and understanding software systems
 
-RapidKit is an open-source workspace platform that brings together a CLI, IDE extension, core engine, and curated examples into one cohesive workspace experience. Whether you are starting a new service or scaling an existing one, RapidKit enforces consistency, automates boilerplate, and keeps your team in flow.
+RapidKit Labs is the home of Workspai, RapidKit Core, and the contracts that
+connect developer workflows across CLI, IDE, CI, and AI.
 
----
+[Website](https://www.getrapidkit.com) · [Workspai](https://www.workspai.com) · [Learn](https://workspai.dev) · [GitHub](https://github.com/rapidkitlabs)
 
-## Get Started
-
-| Tool | Install | Docs |
-|---|---|---|
-| CLI | `npm install -g rapidkit` | [rapidkit-npm →](https://github.com/getrapidkit/rapidkit-npm) |
-| VS Code Extension | [Marketplace](https://marketplace.visualstudio.com/items?itemName=rapidkit.rapidkit-vscode) | [rapidkit-vscode →](https://github.com/getrapidkit/rapidkit-vscode) |
-| Examples | — | [rapidkit-examples →](https://github.com/getrapidkit/rapidkit-examples) |
-
-> **Fastest path to a running project:**  
-> Install the VS Code extension, open the **RapidKit Welcome** panel, browse the official example workspaces, and clone any of them directly into your environment — no CLI commands needed to get started.
+</div>
 
 ---
 
 ## Ecosystem
 
-| Layer | Repository | Purpose |
-|---|---|---|
-| CLI | [rapidkit-npm](https://github.com/getrapidkit/rapidkit-npm) | Developer entrypoint and command UX |
-| IDE | [rapidkit-vscode](https://github.com/getrapidkit/rapidkit-vscode) | VS Code integration and workflow automation |
-| Core Engine | [rapidkit-core](https://github.com/getrapidkit/rapidkit-core) | Core scaffolding engine and runtime contracts |
-| Examples | [rapidkit-examples](https://github.com/getrapidkit/rapidkit-examples) | Reference architectures and production-grade templates |
+| Product | Role | Source |
+| --- | --- | --- |
+| **Workspai CLI** | Open-Source Workspace Intelligence for Software Systems | [rapidkitlabs/workspai](https://github.com/rapidkitlabs/workspai) |
+| **Workspai for VS Code** | Visual workspace operations, evidence, repair, and AI workflows | [rapidkit-vscode](https://github.com/rapidkitlabs/rapidkit-vscode) |
+| **RapidKit Core** | Python engine for generators, modules, and doctor workflows | [rapidkit-core](https://github.com/rapidkitlabs/rapidkit-core) |
+| **Reference Workspaces** | Reproducible examples and adoption patterns | [rapidkit-examples](https://github.com/rapidkitlabs/rapidkit-examples) |
 
-## Platform Topology
+## Workspace Intelligence
 
-```text
-  Developer
-      |
-      v
-+-----+---------------------+
-| rapidkit-npm  (CLI)       |  npm install -g rapidkit
-| Developer UX + Bootstrap  |
-+-----+---------------------+
-      |                \
-      v                 v
-+------------------+  +----------------+
-| rapidkit-vscode  |  | rapidkit-core  |
-| IDE layer        |  | Engine + APIs  |
-+------------------+  +----------------+
-      |
-      v
-+--------------------+
-| rapidkit-examples  |  Clone & run in one click
-+--------------------+
+Workspai turns projects, policies, evidence, and changes into one shared model
+that developers, CI, IDEs, and AI agents can use.
+
+```mermaid
+flowchart TB
+    INPUTS["Software system inputs<br/>Projects · Policies · Contracts · Changes · Runtime"]
+    INTELLIGENCE["Workspace Intelligence<br/>Model · Graph · Context · Impact · Verify · Explain"]
+    OUTPUTS["Evidence-backed outputs<br/>Reports · AGENTS.md · Skills · Freshness · Release gates"]
+    CONSUMERS["Developers · CI · IDEs · AI agents · MCP clients"]
+
+    INPUTS --> INTELLIGENCE --> OUTPUTS --> CONSUMERS
+    CONSUMERS -. outcomes and fresh evidence .-> INPUTS
+
+    classDef core fill:#0f172a,color:#f8fafc,stroke:#38bdf8,stroke-width:2px;
+    class INTELLIGENCE core;
 ```
+
+Start with software you already have:
+
+```bash
+npx workspai adopt ../existing-project --json
+cd ~/.workspai/workspaces/workspai
+npx workspai workspace model --json --write
+npx workspai workspace context --for-agent --json --write
+npx workspai workspace verify --strict --json
+```
+
+Install globally when preferred:
+
+```bash
+npm install -g workspai
+```
+
+## Domain Map
+
+| Domain | Responsibility |
+| --- | --- |
+| [getrapidkit.com](https://www.getrapidkit.com) | RapidKit Labs brand and product ecosystem |
+| [workspai.dev](https://workspai.dev) | Workspace Intelligence knowledge portal |
+| [workspai.com](https://www.workspai.com) | Workspai product and online experience |
 
 ## About This Repository
 
-This repo is the **ecosystem hub** — it does not contain runnable code.  
-It exists to:
-
-- Provide a single discovery point for contributors and adopters
-- Define ecosystem-level architecture and ownership boundaries
-- Track cross-repo direction, roadmap, and release plans
-
-## Docs
+This is the ecosystem governance hub. It contains no runnable product code.
+Use it for cross-repository architecture, roadmap, contribution guidance, and
+release coordination.
 
 - [Architecture](ARCHITECTURE.md)
 - [Roadmap](ROADMAP.md)
 - [Contributing](CONTRIBUTING.md)
-- [Releases](https://github.com/getrapidkit/rapidkit/releases)
+- [Ecosystem rollout](ECOSYSTEM_ROLLOUT_CHECKLIST.md)
+
+Implementation issues belong in the repository that owns the behavior.
 
 ---
 
-## Contributing
+<div align="center">
 
-Contributions are welcome across all layers. Read [CONTRIBUTING.md](CONTRIBUTING.md) to understand how the ecosystem is structured and where to start.
+Evidence before confidence. Architecture before feature count.
 
-## License
-
-MIT — see [LICENSE](LICENSE)
+</div>
