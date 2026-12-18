@@ -1,54 +1,50 @@
 # Contributing to the RapidKit Ecosystem Hub
 
-Thanks for contributing to RapidKit.
+Thank you for helping improve RapidKit and Workspai.
 
-This repository is the ecosystem hub, not an implementation repo. Please use it for:
+This repository is the ecosystem governance hub, not an implementation
+repository. Use it for cross-project architecture, repository ownership,
+public documentation, contribution routing, and ecosystem coordination.
 
-- ecosystem architecture updates
-- roadmap proposals
-- cross-repo governance improvements
-- platform positioning and contributor experience improvements
+## Choose the Repository That Owns the Change
 
-## Where to Open Issues
+- **Workspai CLI, Workspace Model, Graph, commands, task routing, or contracts:** [chistiq/workspai issues](https://github.com/chistiq/workspai/issues)
+- **Workspai for VS Code editor experience or extension integration:** [rapidkit-vscode issues](https://github.com/chistiq/rapidkit-vscode/issues)
+- **Python project generation, kits, modules, or Core runtime behavior:** [rapidkit-core issues](https://github.com/chistiq/rapidkit-core/issues)
+- **Example application or integration scenario:** [rapidkit-examples issues](https://github.com/chistiq/rapidkit-examples/issues)
+- **Cross-repository architecture or hub documentation:** [this repository](https://github.com/chistiq/rapidkit/issues)
+- **Legacy RapidKit npm compatibility behavior:** [rapidkit-npm issues](https://github.com/chistiq/rapidkit-npm/issues)
 
-- CLI behavior/issues: [rapidkit-npm](https://github.com/rapidkitlabs/rapidkit-npm/issues)
-- VS Code extension behavior/issues: [rapidkit-vscode](https://github.com/rapidkitlabs/rapidkit-vscode/issues)
-- Engine/generation/contracts: [rapidkit-core](https://github.com/rapidkitlabs/rapidkit-core/issues)
-- Example app quality and scenarios: [rapidkit-examples](https://github.com/rapidkitlabs/rapidkit-examples/issues)
-- Cross-repo architecture or direction: [this repository](https://github.com/rapidkitlabs/rapidkit/issues)
+The workspai package is the canonical CLI for Workspace Intelligence. The
+rapidkit-npm package remains a legacy compatibility surface. Python generation
+and module ownership remains with RapidKit Core.
 
-## Contributing to Specific Repos
+## Read the Owning Project's Guidance
 
-- CLI: [rapidkit-npm contributing guide](https://github.com/rapidkitlabs/rapidkit-npm/blob/main/CONTRIBUTING.md)
-- IDE: [rapidkit-vscode contributing guide](https://github.com/rapidkitlabs/rapidkit-vscode/blob/main/CONTRIBUTING.md)
-- Core Engine: [rapidkit-core contributing guide](https://github.com/rapidkitlabs/rapidkit-core/tree/main/docs/contributing)
-- Examples: [rapidkit-examples contributing guide](https://github.com/rapidkitlabs/rapidkit-examples/blob/main/CONTRIBUTING.md)
+Before proposing implementation work, read the target repository's
+contribution guide, security policy, supported-version policy, and relevant
+contracts. The ecosystem hub does not replace those sources of truth.
 
-## Contribution Workflow
+- [Workspai CLI contribution guide](https://github.com/chistiq/workspai/blob/main/CONTRIBUTING.md)
+- [Workspai for VS Code contribution guide](https://github.com/chistiq/rapidkit-vscode/blob/main/CONTRIBUTING.md)
+- [RapidKit Core contributor documentation](https://github.com/chistiq/rapidkit-core/tree/main/docs/contributing)
+- [Examples contribution guide](https://github.com/chistiq/rapidkit-examples/blob/main/CONTRIBUTING.md)
 
-1. Open an issue describing the proposal and affected repos.
-2. Include impact analysis:
-   - contract impact
-   - migration impact
-   - docs impact
-3. Submit a PR with focused scope.
-4. Add links to dependent PRs in other repositories if needed.
+## Cross-Repository Proposals
 
-## PR Quality Expectations
+For a proposal affecting multiple products, include:
 
-- Keep changes minimal and explicit
-- Prefer clear structure over long narrative
-- Update linked docs when architecture decisions change
-- Avoid mixing unrelated improvements in one PR
+1. The affected repositories and their owning contracts.
+2. Compatibility and migration impact.
+3. Security, privacy, and data-retention considerations.
+4. Documentation and discoverability changes.
+5. Validation evidence and release coordination needs.
 
-## Commit and PR Hygiene
+Prefer a focused pull request with links to related issues or changes in other
+repositories. Do not copy implementation details into this hub when a link to
+the authoritative project documentation is sufficient.
 
-- Use clear commit messages
-- Use descriptive PR titles and summaries
-- Include rollout notes for cross-repo changes
+## Collaboration
 
-## Code of Collaboration
-
-- Be respectful and evidence-driven
-- Assume positive intent
-- Prefer reproducible examples when proposing changes
+Keep contributions specific, reviewable, and evidence-based. Describe what
+changed, why it is needed, and how the owning repository validates it.

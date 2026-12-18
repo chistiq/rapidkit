@@ -1,87 +1,96 @@
 <div align="center">
 
-# RapidKit Labs
+# RapidKit Ecosystem
 
-### Open-source infrastructure for building and understanding software systems
+## Open-source Python application engineering by Chistiq
 
-RapidKit Labs is the home of Workspai, RapidKit Core, and the contracts that
-connect developer workflows across CLI, IDE, CI, and AI.
+RapidKit helps developers create and extend Python applications with supported
+project kits, reusable modules, setup workflows, and engineering guidance.
+Workspai is Chistiq’s separate Workspace Intelligence product for understanding
+and operating on existing software systems.
 
-[Website](https://www.getrapidkit.com) · [Workspai](https://www.workspai.com) · [Learn](https://workspai.dev) · [GitHub](https://github.com/rapidkitlabs)
+[RapidKit](https://www.getrapidkit.com) · [Chistiq](https://chistiq.com) · [Workspai](https://www.workspai.com) · [RapidKit Core](https://github.com/chistiq/rapidkit-core) · [GitHub organization](https://github.com/chistiq)
 
 </div>
 
 ---
 
-## Ecosystem
+## RapidKit and Workspai Have Clear Roles
 
-| Product | Role | Source |
+RapidKit focuses on Python application engineering: supported project
+generators, reusable modules, and workflows for adding capabilities to an
+application.
+
+Workspai focuses on Workspace Intelligence: a canonical model of registered
+projects and their observed context, a derived Knowledge Graph, project and
+workspace routing, diagnostics, and evidence-aware agent handoffs.
+
+They are related products in the Chistiq ecosystem, but they have separate
+responsibilities. Workspai does not claim that every model or editor must obey
+its instructions. Host-specific hooks can gate supported tool entry points when
+installed and activated; coverage and activation depend on the host.
+
+## Projects in the Ecosystem
+
+| Project | Responsibility | Start here |
 | --- | --- | --- |
-| **Workspai CLI** | Open-Source Workspace Intelligence for Software Systems | [rapidkitlabs/workspai](https://github.com/rapidkitlabs/workspai) |
-| **Workspai for VS Code** | Visual workspace operations, evidence, repair, and AI workflows | [rapidkit-vscode](https://github.com/rapidkitlabs/rapidkit-vscode) |
-| **RapidKit Core** | Python engine for generators, modules, and doctor workflows | [rapidkit-core](https://github.com/rapidkitlabs/rapidkit-core) |
-| **Reference Workspaces** | Reproducible examples and adoption patterns | [rapidkit-examples](https://github.com/rapidkitlabs/rapidkit-examples) |
+| **[RapidKit Core](https://github.com/chistiq/rapidkit-core)** | Python project kits, generators, modules, and related setup workflows | [Documentation](https://www.getrapidkit.com) |
+| **[Workspai CLI](https://github.com/chistiq/workspai)** | Project adoption, workspace intelligence, graph evidence, task context, diagnostics, and verification | [npm package](https://www.npmjs.com/package/workspai) |
+| **[Workspai for VS Code](https://github.com/chistiq/rapidkit-vscode)** | Workspace views and supported Workspai workflows in VS Code | [Marketplace](https://marketplace.visualstudio.com/items?itemName=rapidkit.rapidkit-vscode) |
+| **[Reference examples](https://github.com/chistiq/rapidkit-examples)** | Example projects and integration scenarios | [Browse examples](https://github.com/chistiq/rapidkit-examples) |
+
+The older rapidkit-npm package is a legacy compatibility surface. Workspai is
+the current CLI for Workspace Intelligence. Python project
+generation and modules remain owned by RapidKit Core.
 
 ## Workspace Intelligence
 
-Workspai turns projects, policies, evidence, and changes into one shared model
-that developers, CI, IDEs, and AI agents can use.
+Workspai distinguishes the canonical Workspace Model from its derived graph
+and other output formats. It records project membership and uses available
+evidence to prepare task context, change impact, diagnostics, and checks.
+Reports and agent instructions reflect the evidence available at generation
+time; missing evidence remains visible rather than being presented as certainty.
 
-```mermaid
-flowchart TB
-    INPUTS["Software system inputs<br/>Projects · Policies · Contracts · Changes · Runtime"]
-    INTELLIGENCE["Workspace Intelligence<br/>Model · Graph · Context · Impact · Verify · Explain"]
-    OUTPUTS["Evidence-backed outputs<br/>Reports · AGENTS.md · Skills · Freshness · Release gates"]
-    CONSUMERS["Developers · CI · IDEs · AI agents · MCP clients"]
+This architecture supports polyglot workspaces: individual projects may use
+different languages, frameworks, runtimes, and package managers. Scope and
+available project checks are resolved from the registered project and its
+manifests, rather than assuming one workspace-wide technology stack.
 
-    INPUTS --> INTELLIGENCE --> OUTPUTS --> CONSUMERS
-    CONSUMERS -. outcomes and fresh evidence .-> INPUTS
+## Try Workspai on an Existing Project
 
-    classDef core fill:#0f172a,color:#f8fafc,stroke:#38bdf8,stroke-width:2px;
-    class INTELLIGENCE core;
-```
+From the project directory:
 
-Start with software you already have:
+    npx workspai adopt .
 
-```bash
-npx workspai adopt ../existing-project --json
-cd ~/.workspai/workspaces/workspai
-npx workspai workspace model --json --write
-npx workspai workspace context --for-agent --json --write
-npx workspai workspace verify --strict --json
-```
+Then inspect the route for a specific request:
 
-Install globally when preferred:
+    printf '%s\n' 'Describe the task here.' > request.txt
+    npx workspai agent context --project . --for-agent generic --task-stdin --view route < request.txt
 
-```bash
-npm install -g workspai
-```
+Refresh workspace intelligence after relevant changes:
 
-## Domain Map
+    npx workspai workspace intelligence run --for-agent generic --strict --json
 
-| Domain | Responsibility |
-| --- | --- |
-| [getrapidkit.com](https://www.getrapidkit.com) | RapidKit Labs brand and product ecosystem |
-| [workspai.dev](https://workspai.dev) | Workspace Intelligence knowledge portal |
-| [workspai.com](https://www.workspai.com) | Workspai product and online experience |
+The command output identifies the resolved workspace. For requests that span
+multiple projects, confirm workspace membership and use workspace scope
+explicitly.
 
 ## About This Repository
 
-This is the ecosystem governance hub. It contains no runnable product code.
-Use it for cross-repository architecture, roadmap, contribution guidance, and
-release coordination.
+This repository is the RapidKit ecosystem governance hub, not a runnable
+application. Use it for shared architecture, contribution routing, public
+positioning, and cross-repository coordination. Feature requests and bug reports
+belong in the repository that owns the affected behavior.
 
-- [Architecture](ARCHITECTURE.md)
+- [Architecture and repository ownership](ARCHITECTURE.md)
 - [Roadmap](ROADMAP.md)
 - [Contributing](CONTRIBUTING.md)
-- [Ecosystem rollout](ECOSYSTEM_ROLLOUT_CHECKLIST.md)
-
-Implementation issues belong in the repository that owns the behavior.
+- [Ecosystem documentation checklist](ECOSYSTEM_ROLLOUT_CHECKLIST.md)
 
 ---
 
 <div align="center">
 
-Evidence before confidence. Architecture before feature count.
+Clear ownership. Evidence-aware workflows. Open-source engineering tools.
 
 </div>
